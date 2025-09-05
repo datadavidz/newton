@@ -1,3 +1,4 @@
+
 def newton_raphson(f, df, x0, tol=1e-6, max_iter=100):
     """
     Perform Newton-Raphson optimization to find a root of f(x).
@@ -23,3 +24,8 @@ def newton_raphson(f, df, x0, tol=1e-6, max_iter=100):
             return x_new
         x = x_new
     raise ValueError("Did not converge to a solution.")
+
+p = lambda x: x**3 - 4*x**2 + 1
+dp = lambda x: 3*x**2 - 8*x
+root = newton_raphson(p, dp, x0=0.5)
+print(f"Root found: {root}")
