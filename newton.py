@@ -17,9 +17,9 @@ def newton_raphson(f, df, x0, tol=1e-6, max_iter=100):
         fx = f(x)
         dfx = df(x)
         if abs(dfx) < 1e-12:
-            raise ValueError("Derivative too small.")
+            raise ValueError("Derivative is too small.")
         x_new = x - fx / dfx
         if abs(x_new - x) < tol:
             return x_new
         x = x_new
-    raise ValueError("Did not converge.")
+    raise ValueError("Did not converge to a solution.")
